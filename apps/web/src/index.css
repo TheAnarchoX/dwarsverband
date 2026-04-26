@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 220 16% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 16% 12%;
+    --primary: 170 54% 24%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 44 24% 92%;
+    --secondary-foreground: 220 16% 12%;
+    --muted: 210 12% 94%;
+    --muted-foreground: 218 10% 40%;
+    --accent: 15 70% 45%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 72% 44%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 12% 84%;
+    --input: 214 12% 84%;
+    --ring: 170 54% 24%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+.table-scroll {
+  scrollbar-width: thin;
+}

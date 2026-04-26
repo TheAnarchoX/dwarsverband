@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dwarsverband.local/contracts/events/entity.created.v1.json",
+  "title": "dwarsverband.entity.created.v1",
+  "type": "object",
+  "required": ["id", "type", "occurredAt", "producer", "subject", "data"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "type": { "const": "dwarsverband.entity.created.v1" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": ["string", "null"] },
+    "causationId": { "type": ["string", "null"] },
+    "producer": { "type": "string" },
+    "subject": { "type": "string" },
+    "data": {
+      "type": "object",
+      "required": ["entityId", "name", "entityType", "reviewStatus", "visibility"],
+      "properties": {
+        "entityId": { "type": "string", "format": "uuid" },
+        "name": { "type": "string" },
+        "entityType": { "type": "string" },
+        "reviewStatus": { "type": "string" },
+        "visibility": { "type": "string" }
+      }
+    }
+  }
+}

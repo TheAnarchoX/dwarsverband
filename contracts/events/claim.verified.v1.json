@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dwarsverband.local/contracts/events/claim.verified.v1.json",
+  "title": "dwarsverband.claim.verified.v1",
+  "type": "object",
+  "required": ["id", "type", "occurredAt", "producer", "subject", "data"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "type": { "const": "dwarsverband.claim.verified.v1" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": ["string", "null"] },
+    "causationId": { "type": ["string", "null"] },
+    "producer": { "type": "string" },
+    "subject": { "type": "string" },
+    "data": {
+      "type": "object",
+      "required": ["claimId", "reviewedAt", "evidenceCount"],
+      "properties": {
+        "claimId": { "type": "string", "format": "uuid" },
+        "subjectEntityId": { "type": ["string", "null"], "format": "uuid" },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "evidenceCount": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

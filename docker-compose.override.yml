@@ -1,0 +1,12 @@
+services:
+  api:
+    environment:
+      DOTNET_ENVIRONMENT: Development
+
+  web:
+    environment:
+      NODE_ENV: development
+
+  ingestion-worker:
+    environment:
+      PYTHONUNBUFFERED: "1"

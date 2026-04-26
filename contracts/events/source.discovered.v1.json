@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dwarsverband.local/contracts/events/source.discovered.v1.json",
+  "title": "dwarsverband.source.discovered.v1",
+  "type": "object",
+  "required": ["id", "type", "occurredAt", "producer", "subject", "data"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "type": { "const": "dwarsverband.source.discovered.v1" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": ["string", "null"] },
+    "causationId": { "type": ["string", "null"] },
+    "producer": { "type": "string" },
+    "subject": { "type": "string" },
+    "data": {
+      "type": "object",
+      "required": ["sourceReferenceId", "title", "publisher", "retrievedAt"],
+      "properties": {
+        "sourceReferenceId": { "type": "string", "format": "uuid" },
+        "url": { "type": ["string", "null"], "format": "uri" },
+        "title": { "type": "string" },
+        "publisher": { "type": "string" },
+        "retrievedAt": { "type": "string", "format": "date-time" },
+        "contentHash": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

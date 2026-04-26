@@ -1,0 +1,6 @@
+@Dwarsverband.Api_HostAddress = http://localhost:5031
+
+GET {{Dwarsverband.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dwarsverband.local/contracts/events/ingestion.job.requested.v1.json",
+  "title": "dwarsverband.ingestion.job.requested.v1",
+  "type": "object",
+  "required": ["id", "type", "occurredAt", "producer", "subject", "data"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "type": { "const": "dwarsverband.ingestion.job.requested.v1" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": ["string", "null"] },
+    "causationId": { "type": ["string", "null"] },
+    "producer": { "type": "string" },
+    "subject": { "type": "string" },
+    "data": {
+      "type": "object",
+      "required": ["jobId", "sourceType", "target", "parametersJson", "requestedBy"],
+      "properties": {
+        "jobId": { "type": "string", "format": "uuid" },
+        "sourceType": { "type": "string" },
+        "target": { "type": "string" },
+        "parametersJson": { "type": "string" },
+        "requestedBy": { "type": "string" }
+      }
+    }
+  }
+}
